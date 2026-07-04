@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Croquis de Ruidos Molestos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="panel" id="formPanel">
+      <img class="siteLogo" src="logo-las-condes.png" alt="Las Condes Municipalidad" />
+      <h1>Generador de Croquis</h1>
+      <p class="help">Complete los datos, ubique ambas direcciones y descargue el PDF.</p>
+
+      <form class="formGrid" id="croquisForm">
+        <fieldset>
+          <legend>1. Datos del inspector</legend>
+          <label for="inspector">Nombre inspector</label>
+          <input id="inspector" type="text" autocomplete="off" />
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Datos del infractor</legend>
+          <label for="infractor">Nombre infractor</label>
+          <input id="infractor" type="text" autocomplete="off" />
+
+          <label for="rutInfractor">RUT infractor</label>
+          <input id="rutInfractor" type="text" autocomplete="off" />
+
+          <label for="direccionInfractor">Dirección infractor</label>
+          <input id="direccionInfractor" type="text" autocomplete="off" placeholder="Ej: Av. Las Condes 8361, Las Condes" />
+          <button class="locationBtn" id="btnUbicarInfractor" type="button">Ubicar infractor</button>
+
+          <label for="numeroInfraccion">Número infracción</label>
+          <input id="numeroInfraccion" type="text" autocomplete="off" />
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Datos del denunciante</legend>
+          <label for="denunciante">Denunciante</label>
+          <input id="denunciante" type="text" autocomplete="off" />
+
+          <label for="rutDenunciante">RUT denunciante</label>
+          <input id="rutDenunciante" type="text" autocomplete="off" />
+
+          <label for="direccionDenunciante">Dirección denunciante</label>
+          <input id="direccionDenunciante" type="text" autocomplete="off" placeholder="Ej: Las Verbenas 8669, Las Condes" />
+          <button class="locationBtn" id="btnUbicarDenunciante" type="button">Ubicar denunciante</button>
+        </fieldset>
+      </form>
+
+      <div class="mapPanel">
+        <div id="map"></div>
+        <p id="estadoMapa">Mapa listo para enlazar ambas ubicaciones.</p>
+      </div>
+
+      <div class="buttonRow">
+        <button id="btnPDF" type="button">Descargar PDF</button>
+      </div>
+    </section>
+
+    <article id="documento" class="documento pdfDocument">
+      <header class="docHeader">
+        <img class="docLogo" src="logo-las-condes.png" alt="Las Condes Municipalidad" />
+        <p>DIRECCIÓN DE SEGURIDAD PÚBLICA</p>
+      </header>
+
+      <h1 class="titulo">CROQUIS DE RUIDOS NOTORIAMENTE MOLESTOS</h1>
+
+      <div class="datosGrid topData">
+        <strong>COMETIDA EN</strong><span>:</span><p id="outDireccionInfractor"></p>
+        <strong>INFRACTOR</strong><span>:</span><p id="outInfractor"></p>
+        <strong>RUT</strong><span>:</span><p id="outRutInfractor"></p>
+        <strong>INFRACCIÓN N°</strong><span>:</span><p id="outNumeroInfraccion"></p>
+      </div>
+
+      <div class="mapWrap">
+        <img id="staticMap" alt="Mapa del croquis" />
+      </div>
+
+      <div class="datosGrid bottomData">
+        <strong>RECLAMANTE</strong><span>:</span><p id="outDenunciante"></p>
+        <strong>DIRECCIÓN</strong><span>:</span><p id="outDireccionDenunciante"></p>
+        <strong>RUT</strong><span>:</span><p id="outRutDenunciante"></p>
+        <strong>INSPECTOR</strong><span>:</span><p id="outInspector"></p>
+      </div>
+    </article>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <!-- Cambie TU_API_KEY_AQUI por su API Key real de Google Maps -->
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=TU_API_KEY_AQUI&libraries=places,geometry&callback=initGoogle"></script>
+</body>
+</html>
